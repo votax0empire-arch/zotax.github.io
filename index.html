@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Artisan Co. | Exclusive 3D Collection</title>
+    
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/1.12.0/model-viewer.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* General Aesthetic Styling */
+        :root {
+            --primary-color: #5d5c61; /* Dark Grey */
+            --secondary-color: #7395ae; /* Blue-Grey */
+            --accent-color: #b1a296; /* Muted Beige */
+            --light-bg: #f5f5f5;
+            --dark-text: #333;
+        }
+        body {
+            font-family: 'Lato', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        header {
+            background-color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        nav a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section - The Main Visual Focus */
+        .hero {
+            background-color: #e5e3e8; /* Light background for the banner */
+            padding: 80px 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 1.2em;
+            color: var(--primary-color);
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        .cta-button:hover {
+            background-color: #618096;
+        }
+
+        /* Product Detail & 3D Viewer Styling */
+        .product-section {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 60px 0;
+            gap: 40px;
+            align-items: center;
+        }
+        .product-viewer {
+            flex: 1 1 55%; /* Takes up more space on large screens */
+            min-width: 300px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        .product-info {
+            flex: 1 1 35%;
+            padding: 20px;
+            text-align: left;
+        }
+        .product-info h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            font-size: 2.2em;
+            margin-top: 0;
+        }
+        .price {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        /* The 3D Component Styling */
+        model-viewer {
+            width: 100%;
+            height: 500px; /* Aesthetic height for the 3D model */
+            border-radius: 10px;
+            /* Customize the background of the viewer */
+            --model-viewer-background-color: #fcfcfc;
+        }
+        
+        /* Contact Form Section */
+        #contact {
+            padding: 60px 0;
+            background-color: #fcfcfc;
+            border-top: 1px solid #eee;
+            text-align: center;
+        }
+        #contact h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            text-align: left;
+        }
+        .form-container label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 400;
+            color: var(--primary-color);
+        }
+        .form-container input, .form-container textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box; /* Includes padding in the element's total width and height */
+            font-family: 'Lato', sans-serif;
+        }
+        .form-container button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 1em;
+            width: 100%;
+        }
+        .form-container button:hover {
+            background-color: #9c8f84;
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 768px) {
+            .product-section {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .product-viewer, .product-info {
+                flex: 1 1 100%;
+            }
+            .hero h1 {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">The Artisan Co.</a>
+                <div>
+                    <a href="#product-detail">Shop</a>
+                    <a href="#contact">Contact</a>
+                    <a href="mailto:YOUR_ORDER_EMAIL@example.com?subject=New%20Order%20Inquiry" class="cta-button">Order Now</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Revolutionizing Retail with 3D</h1>
+            <p>Experience the quality and detail of our products like never before.</p>
+            <a href="#product-detail" class="cta-button">Explore the Collection</a>
+        </div>
+    </section>
+
+    <section id="product-detail" class="container product-section">
+        
+        <div class="product-viewer">
+            <model-viewer 
+                src="PATH_TO_YOUR_3D_MODEL.glb" 
+                alt="A beautiful long coat 3D model"
+                shadow-intensity="1"
+                camera-controls 
+                auto-rotate 
+                ar>
+            </model-viewer>
+        </div>
+
+        <div class="product-info">
+            <h2>The Signature Winter Coat</h2>
+            <p class="price">$599.00 USD</p>
+            <p>
+                A timeless design crafted from 100% ethically sourced wool. Use your mouse or finger to spin the coat, zoom in on the texture, and view it from every angle. This is the future of online shopping.
+            </p>
+            <ul>
+                <li>Fabric: Premium Wool Blend</li>
+                <li>Fit: Tailored and Elegant</li>
+                <li>Shipping: Free Worldwide</li>
+                <li>Interactive: Full 360° 3D View</li>
+            </ul>
+            
+            <a href="mailto:YOUR_ORDER_EMAIL@example.com?subject=Order%20Request:%20Signature%20Winter%20Coat&body=I%20would%20like%20to%20place%20an%20order%20for%20the%20Signature%20Winter%20Coat.%20(Specify%20Size%20and%20Color%20Here).%20Please%20send%20me%20an%20invoice.">
+                <button class="cta-button" style="width: 100%; margin-top: 20px;">Place Order Now (Email Inquiry)</button>
+            </a>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Get in Touch / Custom Order Inquiry</h2>
+            <div class="form-container">
+                <form action="https://formspree.io/f/YOUR_FORMSPREE_CODE" method="POST">
+                    
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                    
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                    
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" placeholder="e.g., Question about my coat order" required>
+                    
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                    
+                    <input type="hidden" name="_next" value="https://YOUR_GITHUB_USERNAME.github.io/my-3d-store/#contact">
+                    
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container" style="text-align: center; padding: 20px 0; font-size: 0.8em; color: var(--primary-color);">
+            &copy; 2025 The Artisan Co. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
